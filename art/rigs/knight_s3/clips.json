@@ -1,0 +1,22 @@
+{
+  "idle": {
+    "duration": 0.9,
+    "loop": true
+  },
+  "run": {
+    "duration": 0.48,
+    "loop": true
+  },
+  "windup": {
+    "duration": 0.34,
+    "loop": false
+  },
+  "attack": {
+    "duration": 0.36,
+    "loop": false
+  },
+  "hurt": {
+    "duration": 0.28,
+    "loop": false
+  }
+}
