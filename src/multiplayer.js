@@ -13,8 +13,8 @@ import {
   calcTaxThroneAccrual, calcHuntTaxContribution,
   getValidArmor, getValidEnchant, getValidOffhand, getUnlockedRawSlots, normalizeRules,
   REFERRAL_REWARDS,
-} from './balance.js?v=pk23';
-import { buildCompactBackupPayload, shouldPreferCloudBackup } from './state.js?v=pk23';
+} from './balance.js?v=pk24';
+import { buildCompactBackupPayload, shouldPreferCloudBackup } from './state.js?v=pk24';
 
 export const DEFAULT_SB_URL = '';
 export const DEFAULT_SB_KEY = '';

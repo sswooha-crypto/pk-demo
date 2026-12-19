@@ -48,7 +48,7 @@ import {
   MAX_HERO_LV, STAT_POINTS_PER_LV, HERO_STAT_SOFTCAP, HERO_STAT_ORDER, HERO_STAT_DEFS, HERO_STAT_PRESETS,
   WEAPON_BUILD_IDENTITY,
   calcMobKillHeroXp, calcHeroStatBonus, MAX_TEMPER_LV, calcTemperBonus, GUIDE_QUESTS,
-} from './balance.js?v=pk23';
+} from './balance.js?v=pk24';
 import {
   loadState, saveState, clearLocalSave, getAvatarLoadout, getEquippedWeapon, getForgeWeapon,
   getActiveArmor, getActiveEnchant, isEnchantUnlocked, setAvatarEnchant, unlockAvatarEnchant,
@@ -72,12 +72,12 @@ import {
   getHeroCombatBonus, grantHeroXp, allocateHeroStat, resetHeroStats, applyHeroStatPreset, recordForgeTemperHit,
   getGuideQuestProgress, claimGuideQuest, claimAllReadyGuideQuests,
   getSmartLiveAction, getNavBadgeState, getDefeatPrescriptions,
-} from './state.js?v=pk23';
-import { loadAllAssets, getChapterBgKey, sfx, bgm, isPreviewAudioGuarded, setForcePreviewAudio } from './assets.js?v=pk23';
-import { ForgeController } from './forge.js?v=pk23';
-import { DuelController } from './duel.js?v=pk23';
-import { TowerController } from './tower.js?v=pk23';
-import { recordEvent, recordOnce, getFunnelSummary, initAttribution, getAttribution } from './telemetry.js?v=pk23';
+} from './state.js?v=pk24';
+import { loadAllAssets, getChapterBgKey, sfx, bgm, isPreviewAudioGuarded, setForcePreviewAudio } from './assets.js?v=pk24';
+import { ForgeController } from './forge.js?v=pk24';
+import { DuelController } from './duel.js?v=pk24';
+import { TowerController } from './tower.js?v=pk24';
+import { recordEvent, recordOnce, getFunnelSummary, initAttribution, getAttribution } from './telemetry.js?v=pk24';
 import {
   getMpStatus, initMultiplayer, setMultiplayerMode, refreshLiveWorld,
   getLiveTowerRivals, getLiveRankingsCache, getTaxVaultSummary, claimTaxThroneVault,
@@ -87,7 +87,7 @@ import {
   getAuthAccountInfo, linkGuestWithEmail, loginWithEmail, sendPasswordResetEmail,
   updateAccountPassword, consumeRecoveryHashFromUrl,
   setSeason2ServerCallbacks, getSeason1ArchiveHof, claimReferralCodeOnServer, pullCloudIfNewer,
-} from './multiplayer.js?v=pk23';
+} from './multiplayer.js?v=pk24';
 
 // v9.27.0: Imperial Joseon Sangpyeong Tongbo Coin & Shard Icons
 const CREST_IC = '<img class="ic-crest" src="./art/sprites/crest_moonlight.png?v=9270" alt="다이아" />';

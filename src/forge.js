@@ -10,10 +10,10 @@ import {
   calcEnhanceCost, calcElixirCost, calcEnhanceOdds, resolveEnhanceOutcomeKind,
   calcShatterEmberGain, calcDivineGain, rollShatterSalvage, fmtNum,
   getHammerTier, getAnvilTier, getBlackMarketPerk, getPatronBonus, calcTemperBonus,
-} from './balance.js?v=pk23';
-import { getForgeWeapon, getEquippedWeapon, getActiveHeroKey, makeWeapon, isWeaponEquipped } from './state.js?v=pk23';
-import { ART, VFX_META, getEntityFrame, getWhiteFlash, drawCover, drawKDotWardShield, drawWuxiaInkAura, drawPocketKnightEvolutionAura, sfx } from './assets.js?v=pk23';
-import { drawPkRig, resolvePkRigId } from './bone_rig.js?v=pk23';
+} from './balance.js?v=pk24';
+import { getForgeWeapon, getEquippedWeapon, getActiveHeroKey, makeWeapon, isWeaponEquipped } from './state.js?v=pk24';
+import { ART, VFX_META, getEntityFrame, getWhiteFlash, drawCover, drawKDotWardShield, drawWuxiaInkAura, drawPocketKnightEvolutionAura, sfx } from './assets.js?v=pk24';
+import { drawPkRig, resolvePkRigId } from './bone_rig.js?v=pk24';
 
 export class ForgeController {
   constructor(canvas, getState, onAfterEnhance) {
@@ -715,10 +715,23 @@ export class ForgeController {
     const w = getForgeWeapon(S);
     const wLv = w?.lv || 0;
 
-    // 4B. Sleek 2D Cel-Shaded Royal Gold Fantasy Pedestal Dais (ZERO mismatched pixel anvil!)
-    const daisY = anvilBottom - 30;
-    const daisRx = Math.round(Math.min(108, W * 0.27));
-    const daisRy = 22;
+    // 4B. Dynamic Safe Area for Short / KakaoTalk In-App / Galaxy Fold Viewports
+    const canvasRect = this.canvas.getBoundingClientRect();
+    const topStackEl = document.querySelector('#viewForge .forge-top-stack');
+    const safeTop = topStackEl ? Math.max(52, Math.ceil(topStackEl.getBoundingClientRect().bottom - canvasRect.top) + 6) : 74;
+    const incEl = document.getElementById('forgeIncomePill');
+    const incVisible = incEl && getComputedStyle(incEl).display !== 'none' && incEl.getBoundingClientRect().height > 0;
+    const safeBot = incVisible ? Math.min(H - 10, Math.floor(incEl.getBoundingClientRect().top - canvasRect.top) - 6) : (H - 16);
+    const availH = Math.max(84, safeBot - safeTop - 16);
+
+    const daisY = Math.max(safeTop + 74, Math.min(H - 22, Math.round(safeBot - 16)));
+    const baseHeroSz = Math.min(252, Math.max(92, availH * 0.92));
+    const heroSz = Math.round(baseHeroSz * this.weaponScale);
+    const sizeRatio = Math.max(0.55, Math.min(1.12, heroSz / 216));
+
+    // Sleek 2D Cel-Shaded Royal Gold Fantasy Pedestal Dais (ZERO mismatched pixel anvil!)
+    const daisRx = Math.round(Math.min(106, W * 0.27) * Math.max(0.74, sizeRatio));
+    const daisRy = Math.round(21 * Math.max(0.72, sizeRatio));
     ctx.save();
     // Pedestal outer drop shadow
     ctx.fillStyle = 'rgba(6,12,30,0.52)';
@@ -775,14 +788,13 @@ export class ForgeController {
     const heroForgeSet = ART.forgeHeroPoses?.[eqHeroCls] || ART.forgePoses;
     const forgeSpr = heroForgeSet?.[forgePoseKey] || heroForgeSet?.idle0 || ART.forgePoses?.[forgePoseKey] || ART.forgePoses?.idle0 || getEntityFrame(getActiveHeroKey(S), 0);
     if (forgeSpr || pkRigId) {
-      const heroSz = Math.round(Math.min(266, Math.max(216, H * 0.52)) * this.weaponScale);
       const footOffset = Math.round(heroSz * 0.48);
       const hx = Math.round(cx + lungeX);
       const hFootY = daisY + 2;
       // Authentic Pocket Knights Fiery Concentric Ground Aura Ring under Hero!
-      drawPocketKnightEvolutionAura(ctx, hx, hFootY, wLv, ts, 1.48);
+      drawPocketKnightEvolutionAura(ctx, hx, hFootY, wLv, ts, Number((1.42 * Math.max(0.65, sizeRatio)).toFixed(2)));
       // Soft grounded shadow disc (shrinks gently on bounce)
-      const shSc = Math.max(0.75, 1 - boneJump * 0.03);
+      const shSc = Math.max(0.75, 1 - boneJump * 0.03) * sizeRatio;
       ctx.fillStyle = 'rgba(6,12,32,0.52)';
       ctx.beginPath(); ctx.ellipse(hx, hFootY - 2, Math.round(48 * shSc), Math.round(11 * shSc), 0, 0, Math.PI * 2); ctx.fill();
 
@@ -843,14 +855,16 @@ export class ForgeController {
       const evoLabel = wLv >= 15 ? '👑 4차 용신 황제 각성 (+15↑)'
         : (wLv >= 10 ? '🔥 3차 드래곤로드 진화 (+10↑)' : (wLv >= 5 ? '✨ 2차 황금 성기사 진화 (+5↑)' : '🛡️ 1차 견습 기사'));
       const evoCol = wLv >= 15 ? '#fb923c' : (wLv >= 10 ? '#f87171' : (wLv >= 5 ? '#fde047' : '#cbd5e1'));
+      const badgeFontSz = availH < 155 ? 10 : 11;
+      const badgeH = availH < 155 ? 18 : 20;
       ctx.save();
-      ctx.font = '900 11px -apple-system, sans-serif';
-      const tw = ctx.measureText(evoLabel).width + 20;
-      const py = daisY + 13;
-      ctx.fillStyle = 'rgba(11,22,48,0.88)';
+      ctx.font = `900 ${badgeFontSz}px -apple-system, sans-serif`;
+      const tw = ctx.measureText(evoLabel).width + 18;
+      const py = Math.min(safeBot - 8, daisY + Math.round(12 * Math.max(0.75, sizeRatio)));
+      ctx.fillStyle = 'rgba(11,22,48,0.92)';
       ctx.strokeStyle = evoCol;
       ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.roundRect(cx - tw / 2, py - 10, tw, 20, 10); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(cx - tw / 2, py - badgeH / 2, tw, badgeH, badgeH / 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = evoCol;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(evoLabel, cx, py + 0.5);
@@ -942,7 +956,7 @@ export class ForgeController {
     // 10. Auto-Fitted Result Stamp (Cleanly Below Forge Card & Chronicle, Above Weapon — ZERO Overlap!)
     if (this.stamp) {
       const st = this.stamp;
-      const stY = Math.max(126, Math.min(wCy - 76, 138));
+      const stY = Math.max(safeTop + 26, Math.min(wCy - 60, safeTop + 46));
       ctx.save();
       ctx.translate(cx, stY);
       ctx.globalAlpha = Math.min(1, st.life * 2.4);

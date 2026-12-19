@@ -17,17 +17,17 @@ import {
   getWeaponTierIndex, getWeaponTierVisual,
   analyzeBoardSynergies, getRivalCounterHint, getUnlockedMartialSlots,
   getSimbeopStats, getHyeongStats, inferRivalMartialProfile,
-} from './balance.js?v=pk23';
+} from './balance.js?v=pk24';
 import {
   getAvatarLoadout, getHeroKeyForWeapon, getAvatarThemeColor, getHeroCombatBonus,
-} from './state.js?v=pk23';
+} from './state.js?v=pk24';
 import {
   ART, VFX_META, getVfxSheet, getEntityFrame, getWhiteFlash, drawCover, getGlowDisc,
   getChapterBgKey, drawChapterAmbientParticles, drawChapterForegroundDepth, getEnhanceWuxiaStyle, drawWuxiaInkAura, drawPocketKnightEvolutionAura, drawWuxiaUltCalligraphy,
   drawVfxImpactFrame, drawVfxFeatheredDecal, drawVfxRockShards, drawVfxSoftDusts, drawVfxLocalParticles, drawVfxLowHpVignette,
   drawKDotArrow, drawKDotTalismanDart, drawKDotSwordWave, drawKDotSpearWave, drawKDotSpearThrust, drawKDotSlashTrail, drawKDotLightning, drawKDotWardShield, drawKDotTierSparkles, sfx,
-} from './assets.js?v=pk23';
-import { drawPkRig, resolvePkRigId } from './bone_rig.js?v=pk23';
+} from './assets.js?v=pk24';
+import { drawPkRig, resolvePkRigId } from './bone_rig.js?v=pk24';
 
 const DT = DUEL_V5_CONST.dt;
 const MIN_FIRE_INTERVAL = DUEL_V5_CONST.minFireInterval;

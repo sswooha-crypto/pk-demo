@@ -50,7 +50,7 @@ async function loadOneRig(id) {
   RIG_CACHE.set(id, entry);
   try {
     const base = `./art/rigs/${id}`;
-    const v = '?v=pk23';
+    const v = '?v=pk24';
     const [rigRes, clipsRes] = await Promise.all([
       fetch(`${base}/rig.json${v}`),
       fetch(`${base}/clips.json${v}`)

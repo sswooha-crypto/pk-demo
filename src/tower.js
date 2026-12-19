@@ -17,20 +17,20 @@ import {
   getTowerRealm, getHuntRegionMeta, calcCorridorActiveReward,
   MARTIAL_SKILLS, WEAPON_MARTIAL_TREES, HUNT_TIME_ATTACK_SEC, HUNT_SPEED_CLEAR_SEC,
   HUNT_SKILL_BASE_CDS, HUNT_SKILL_INIT_CDS, calcHuntSpeedClearBonus,
-} from './balance.js?v=pk23';
+} from './balance.js?v=pk24';
 import {
   getAvatarLoadout, getEquippedWeapon, getActiveHeroKey, getAvatarThemeColor,
   getWeaponMastery, getSimbeopState, getHeroCombatBonus,
   getRegionBestFloor, setRegionFloorState,
-} from './state.js?v=pk23';
+} from './state.js?v=pk24';
 import {
   ART, VFX_META, getVfxSheet, getEntityFrame, getWhiteFlash, drawCover, getGlowDisc,
   getChapterBgKey, drawChapterAmbientParticles, drawChapterForegroundDepth, getEnhanceWuxiaStyle, drawWuxiaInkAura, drawPocketKnightEvolutionAura, drawWuxiaUltCalligraphy,
   drawVfxImpactFrame, drawVfxFeatheredDecal, drawVfxRockShards, drawVfxSoftDusts, drawVfxLocalParticles, drawVfxLowHpVignette,
   drawKDotArrow, drawKDotTalisman, drawKDotTalismanDart, drawKDotFlameDart, drawKDotCrescentBlade,
   drawKDotSwordWave, drawKDotSpearWave, drawKDotSpearThrust, drawKDotSlashTrail, drawKDotLightning, drawKDotWardShield, drawKDotTierSparkles, sfx,
-} from './assets.js?v=pk23';
-import { drawPkRig, resolvePkRigId } from './bone_rig.js?v=pk23';
+} from './assets.js?v=pk24';
+import { drawPkRig, resolvePkRigId } from './bone_rig.js?v=pk24';
 
 export class TowerController {
   constructor(canvas, getState, callbacks) {

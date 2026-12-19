@@ -30,7 +30,7 @@ import {
   MAX_HERO_LV, STAT_POINTS_PER_LV, HERO_STAT_ORDER, HERO_STAT_PRESETS,
   calcHeroXpNeeded, calcHeroStatBonus, MAX_TEMPER_LV, calcTemperXpNeeded, calcTemperBonus,
   GUIDE_QUESTS, calcEnhanceCost, getHuntRecommendedLv,
-} from './balance.js?v=pk23';
+} from './balance.js?v=pk24';
 
 const SAVE_KEY = 'pk_demo_knights_save_v1';
 const LEGACY_S1_SAVE_KEY = 'pk_demo_knights_legacy_v1';
